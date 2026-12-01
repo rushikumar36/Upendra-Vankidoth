@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXLOCK | Smart Security</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<main id="loginView" class="login-wrap">
+  <section class="login-card">
+    <div class="brand-mark">N</div><p class="eyebrow">SMART ACCESS CONTROL</p>
+    <h1>NEX<span>LOCK</span></h1><p class="muted">Your home. Your control.</p>
+    <form id="loginForm">
+      <label>Username<input id="username" autocomplete="username" required placeholder="Enter username"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label>
+      <button class="primary full" type="submit">Secure Login <b>→</b></button>
+      <p id="loginError" class="error"></p>
+    </form><p class="tiny">Authorized team members only</p>
+  </section>
+</main>
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="sidebrand"><div class="brand-mark small">N</div><div><b>NEXLOCK</b><small>CONTROL CENTER</small></div></div>
+    <div class="navlabel">WORKSPACE</div><div class="navitem active">▦ &nbsp; Dashboard</div>
+    <div class="navitem">◉ &nbsp; Door & RFID</div>
+    <div class="navbottom"><div class="avatar" id="avatar">A</div><div class="profile"><b id="profileName">Admin</b><small id="profileRole">Administrator</small></div><button id="logoutBtn" class="logout" title="Log out">↗</button></div>
+  </aside>
+  <section class="content">
+    <header><div><p class="eyebrow">OVERVIEW / LIVE MONITORING</p><h2>Dashboard</h2><p class="muted">Monitor and control your smart entrance.</p></div><div class="header-right"><span class="live-dot"></span> LIVE SYSTEM <span id="clock"></span></div></header>
+    <div class="welcome"><div><p class="eyebrow">NEXLOCK SECURITY SYSTEM</p><h3>Welcome back, <span id="welcomeName">Admin</span></h3><p>Everything you need to secure your space, in one place.</p></div><div class="shield">⬡</div></div>
+    <div class="stat-grid">
+      <article class="stat"><span>ESP32 DEVICE</span><strong id="espStatus">Offline</strong><small>Hardware connection</small></article>
+      <article class="stat"><span>BLYNK CONNECTION</span><strong id="blynkStatus">Offline</strong><small>Cloud connectivity</small></article>
+      <article class="stat"><span>DOOR STATUS</span><strong id="doorStatus">Unknown</strong><small>Last confirmed state</small></article>
+      <article class="stat"><span>RFID READER</span><strong id="rfidStatus">Waiting</strong><small id="rfidDetail">No card event</small></article>
+    </div>
+    <div class="main-grid">
+      <article class="panel door-panel"><div class="panel-head"><div><p class="eyebrow">ACCESS CONTROL</p><h3>Door Management</h3></div><span class="tag">REMOTE CONTROL</span></div>
+        <div class="door-visual"><div class="door-icon">▣</div><div><small>CURRENT CONFIRMED STATE</small><h2 id="doorBig">UNKNOWN</h2><p id="doorHint">Waiting for device status</p></div></div>
+        <div class="button-row"><button id="unlockBtn" class="unlock">↗ &nbsp; Unlock Door</button><button id="lockBtn" class="lock">▣ &nbsp; Lock Door</button></div>
+        <p id="commandMessage" class="notice">Commands are sent to ESP32 through the backend.</p>
+      </article>
+      <article class="panel rfid-panel"><div class="panel-head"><div><p class="eyebrow">IDENTITY VERIFICATION</p><h3>RFID Activity</h3></div><div class="rfid-symbol">⌁</div></div>
+        <div class="rfid-state"><span class="pulse"></span><div><b id="rfidMain">Waiting for RFID card</b><small>Latest reader report</small></div></div>
+        <div class="mini-line"><span>Last event</span><b id="lastEvent">No events yet</b></div>
+        <div class="mini-line"><span>Last update</span><b id="lastUpdate">Not available</b></div>
+      </article>
+    </div>
+    <div class="lower-grid">
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">SYSTEM ACTIVITY</p><h3>Recent Events</h3></div></div><div id="events" class="events"><p class="muted">No activity recorded.</p></div></article>
+      <article class="panel admin-panel" id="adminPanel"><div class="panel-head"><div><p class="eyebrow">TEAM MANAGEMENT</p><h3>Admin Console</h3></div><span class="tag purple">ADMIN ONLY</span></div>
+        <form id="userForm" class="user-form"><input id="newUsername" placeholder="Team username" required minlength="3" maxlength="24"><input id="newPassword" type="password" placeholder="Temporary password (10+ chars)" required minlength="10"><select id="newRole"><option value="member">Team member</option><option value="admin">Admin</option></select><button class="primary" type="submit">＋ Add user</button></form>
+        <p class="tiny">Maximum 10 team members plus the initial admin. Share passwords securely.</p><p id="userMessage" class="notice"></p><div id="usersList" class="users-list"></div>
+      </article>
+    </div>
+    <footer>NEXLOCK <span>•</span> SECURE ACCESS PLATFORM <span id="refreshNote">Refreshing status…</span></footer>
+  </section>
+</div>
+<script src="/app.js"></script>
+</body></html>
